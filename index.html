@@ -57,12 +57,12 @@
         <p class="eyebrow"><i></i>Бренд-дизайнер · 12 лет · Москва</p>
 
         <h1 class="title">
-          <span class="line"><span class="in">Эстетика</span></span>
-          <span class="line"><span class="in in--grad">высокого уровня</span></span>
+          <span class="line"><span class="in">Брендинг</span></span>
+          <span class="line"><span class="in in--grad">и айдентика для бизнеса</span></span>
         </h1>
 
         <p class="hero__sub">
-          Стратегический подход и визуал, который подчёркивает статус вашего бренда.
+          Эстетика высокого уровня и визуальный стиль, который подчёркивает статус вашего бренда.
         </p>
 
         <div class="hero__actions">
@@ -208,7 +208,8 @@
       <article class="work-card" data-reveal>
         <button class="work-card__plate" type="button"
                 data-images="img/logos/halvey-1.png,img/logos/halvey-2.png,img/logos/halvey-3.png"
-                data-title="ХалВей" data-place="Сеть магазинов · Москва">
+                data-title="ХалВей" data-place="Сеть магазинов · Москва"
+                data-summary="Логотип и дополнительные материалы проекта для московской сети магазинов.">
           <img src="img/logos/halvey-1.png" alt="Логотип ХалВей" loading="lazy" />
           <span class="work-card__count">3 изображения</span>
         </button>
@@ -218,7 +219,8 @@
       <article class="work-card" data-reveal>
         <button class="work-card__plate" type="button"
                 data-images="img/logos/work-01.png,img/logos/work-01-2.jpg,img/logos/work-01-3.jpg,img/logos/work-01-4.jpg"
-                data-title="Halal Cosmetics" data-place="Косметика · Махачкала">
+                data-title="Halal Cosmetics" data-place="Косметика · Махачкала"
+                data-summary="Логотип и визуальные материалы для косметического бренда из Махачкалы.">
           <img src="img/logos/work-01.png" alt="Логотип Halal Cosmetics" loading="lazy" />
           <span class="work-card__count">4 изображения</span>
         </button>
@@ -228,7 +230,8 @@
       <article class="work-card" data-reveal>
         <button class="work-card__plate" type="button"
                 data-images="img/logos/work-06.png,img/logos/work-06-2.png,img/logos/work-06-3.jpg,img/logos/work-06-4.jpg"
-                data-title="ALTIS Riders Club" data-place="Конный клуб · Зеленоград">
+                data-title="ALTIS Riders Club" data-place="Конный клуб · Зеленоград"
+                data-summary="Логотип и визуальные материалы для конного клуба в Зеленограде.">
           <img src="img/logos/work-06.png" alt="Логотип ALTIS Riders Club" loading="lazy" />
           <span class="work-card__count">4 изображения</span>
         </button>
@@ -381,18 +384,24 @@
   </section>
 
   <!-- просмотр работы -->
-  <div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр работы">
-    <button class="viewer__close" id="viewerClose" aria-label="Закрыть">✕</button>
-    <button class="viewer__nav viewer__nav--prev" id="viewerPrev" aria-label="Предыдущее">←</button>
-    <button class="viewer__nav viewer__nav--next" id="viewerNext" aria-label="Следующее">→</button>
-    <figure class="viewer__stage">
-      <img id="viewerImg" src="" alt="" />
-      <figcaption class="viewer__cap">
-        <span id="viewerTitle"></span>
-        <span id="viewerPlace"></span>
-      </figcaption>
-    </figure>
-  </div>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <button class="viewer__close" id="viewerClose" type="button" aria-label="Закрыть" autofocus>✕</button>
+    <div class="viewer__content">
+      <figure class="viewer__stage">
+        <img id="viewerImg" alt="" />
+        <figcaption class="viewer__cap">
+          <span id="viewerTitle"></span>
+          <span id="viewerPlace"></span>
+        </figcaption>
+      </figure>
+      <p class="viewer__summary" id="viewerSummary" hidden></p>
+      <div class="viewer__controls" id="viewerControls" hidden>
+        <button class="viewer__nav" id="viewerPrev" type="button" aria-label="Предыдущий кадр">←</button>
+        <span class="viewer__count" id="viewerCount" role="status"></span>
+        <button class="viewer__nav" id="viewerNext" type="button" aria-label="Следующий кадр">→</button>
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <script src="script.js"></script>

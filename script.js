@@ -94,12 +94,17 @@
     const closeBtn = $("#viewerClose");
     const prevBtn = $("#viewerPrev");
     const nextBtn = $("#viewerNext");
+    const summary = $("#viewerSummary");
+    const controls = $("#viewerControls");
+    const count = $("#viewerCount");
+    let opener;
     let list = [];
     let idx = 0;
 
     const render = () => {
       vImg.src = list[idx];
-      vImg.alt = vTitle.textContent;
+      vImg.alt = idx === 0 ? $("img", opener).alt : `${vTitle.textContent} — кадр ${idx + 1}`;
+      count.textContent = `${idx + 1} из ${list.length}`;
     };
 
     const open = (btn) => {
@@ -108,21 +113,24 @@
       idx = 0;
       vTitle.textContent = btn.dataset.title || "";
       vPlace.textContent = btn.dataset.place || "";
+      opener = btn;
+      summary.textContent = btn.dataset.summary || "";
+      summary.hidden = !summary.textContent;
+      controls.hidden = list.length < 2;
       render();
-      viewer.classList.add("is-open");
-      viewer.setAttribute("aria-hidden", "false");
+      viewer.showModal();
       document.body.classList.add("is-locked");
     };
 
     const close = () => {
-      viewer.classList.remove("is-open");
-      viewer.setAttribute("aria-hidden", "true");
+      viewer.close();
       document.body.classList.remove("is-locked");
-      setTimeout(() => { if (!viewer.classList.contains("is-open")) vImg.src = ""; }, 300);
+      opener.focus();
+      vImg.removeAttribute("src");
     };
 
     const step = (dir) => {
-      if (!list.length) return;
+      if (list.length < 2) return;
       idx = (idx + dir + list.length) % list.length;
       render();
     };
@@ -132,11 +140,15 @@
     prevBtn.addEventListener("click", () => step(-1));
     nextBtn.addEventListener("click", () => step(1));
     viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
-    document.addEventListener("keydown", (e) => {
-      if (!viewer.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
+    viewer.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      close();
+    });
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        step(e.key === "ArrowLeft" ? -1 : 1);
+      }
     });
   }
 })();
