@@ -799,7 +799,6 @@ body.is-locked { overflow: hidden; }
 .price { margin-top: 40px; scroll-margin-top: 140px; }
 .price h3 { margin: 0 0 8px; color: var(--gold); font: 500 clamp(24px, 4vw, 36px) var(--caps); }
 .price__terms, .price__notes { color: var(--sage); font-size: var(--fs-sm, 14px); }
-.services .price__terms { margin-top: 16px; }
 .price__group { margin-top: 12px; border: 1px solid var(--line); background: var(--panel); }
 .price__group summary { padding: 14px 18px; color: var(--gold); cursor: pointer; font-family: var(--caps); font-size: 19px; }
 .price__group summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
